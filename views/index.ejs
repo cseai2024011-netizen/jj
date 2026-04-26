@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FairLens</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 50px;
+    }
+    .card {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 12px;
+      width: 400px;
+      margin: auto;
+    }
+    input, button {
+      margin: 10px;
+      padding: 10px;
+      width: 90%;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      background: #3b82f6;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>FairLens AI</h1>
+
+<div class="card">
+  <form action="/upload" method="POST" enctype="multipart/form-data">
+    
+    <input type="file" name="csvfile" required>
+
+    <input type="text" name="protected" placeholder="Protected column (e.g gender)" required>
+
+    <input type="text" name="target" placeholder="Target column (e.g income)" required>
+
+    <input type="text" name="positive" placeholder="Positive value (e.g >50K or 1)" required>
+
+    <button type="submit">Analyze Bias</button>
+
+  </form>
+</div>
+
+</body>
+</html>

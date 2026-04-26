@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Results</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #020617;
+      color: white;
+      padding: 40px;
+    }
+    .box {
+      background: #1e293b;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Fairness Results</h1>
+
+<div class="box">
+  <h2>Group Stats</h2>
+  <% metrics.groups.forEach(g => { %>
+    <p>
+      <b><%= g.group %></b> → 
+      Rate: <%= g.rate %> 
+      ( <%= g.positive %> / <%= g.total %> )
+    </p>
+  <% }) %>
+</div>
+
+<div class="box">
+  <h2>Disparity Ratio</h2>
+  <p><%= metrics.disparity %></p>
+</div>
+
+<div class="box">
+  <h2>AI Explanation</h2>
+  <p><%= aiReport %></p>
+</div>
+
+</body>
+</html>
