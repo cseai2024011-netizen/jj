@@ -26,6 +26,10 @@ app.get("/", (req, res) => {
 
 // upload route
 app.post("/upload", upload.single("csvfile"), async (req, res) => {
+  if (!req.file) {
+    return res.send("Error: No file uploaded. Please select a CSV file.");
+  }
+
   const results = [];
 
   fs.createReadStream(req.file.path)
